@@ -1,4 +1,5 @@
 'use client'
+import Link from 'next/link'
 
 import { useState, useEffect, useRef } from 'react'
 
@@ -613,19 +614,29 @@ export default function QuantumSalesEngine() {
                   </p>
                 </div>
               </div>
-              <div className="flex items-center gap-2">
-                <button onClick={() => setMostrarAnalytics(!mostrarAnalytics)}
-                  className={`px-2.5 py-1 rounded-lg text-[10px] font-semibold border transition-all
-                    ${oscuro ? 'border-cyan-500/30 text-cyan-400 bg-cyan-500/10 hover:bg-cyan-500/20'
-                      : 'border-cyan-300 text-cyan-600 bg-cyan-50 hover:bg-cyan-100'}`}>
-                  Analytics
-                </button>
-                <button onClick={() => setOscuro(!oscuro)}
-                  className={`w-8 h-8 rounded-xl flex items-center justify-center text-sm transition-all
-                    ${oscuro ? 'bg-white/10 hover:bg-white/20' : 'bg-slate-100 hover:bg-slate-200'}`}>
-                  {oscuro ? '☀️' : '🌙'}
-                </button>
-              </div>
+              {/* Cambia esta sección en tu Header */}
+<div className="flex items-center gap-2">
+  {/* NUEVO: Botón para ir al Dashboard */}
+  <Link href="/dashboard"
+    className={`px-2.5 py-1 rounded-lg text-[10px] font-semibold border transition-all
+      ${oscuro ? 'border-purple-500/30 text-purple-400 bg-purple-500/10 hover:bg-purple-500/20'
+        : 'border-purple-300 text-purple-600 bg-purple-50 hover:bg-purple-100'}`}>
+    Ver Dashboard 📊
+  </Link>
+
+  <button onClick={() => setMostrarAnalytics(!mostrarAnalytics)}
+    className={`px-2.5 py-1 rounded-lg text-[10px] font-semibold border transition-all
+      ${oscuro ? 'border-cyan-500/30 text-cyan-400 bg-cyan-500/10 hover:bg-cyan-500/20'
+        : 'border-cyan-300 text-cyan-600 bg-cyan-50 hover:bg-cyan-100'}`}>
+    Analytics
+  </button>
+  
+  <button onClick={() => setOscuro(!oscuro)}
+    className={`w-8 h-8 rounded-xl flex items-center justify-center text-sm transition-all
+      ${oscuro ? 'bg-white/10 hover:bg-white/20' : 'bg-slate-100 hover:bg-slate-200'}`}>
+    {oscuro ? '☀️' : '🌙'}
+  </button>
+</div>
             </div>
             <div className="flex items-center gap-2 flex-wrap">
               <span className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-semibold border
